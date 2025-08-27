@@ -1,0 +1,20 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "./"      # onde as imagens serão salvas
+public_folder: "/"      # caminho que o site usa para exibir as imagens
+
+collections:
+  - name: "perfil"
+    label: "Página de Perfil"
+    files:
+      - file: "perfil.html"
+        label: "Perfil do Produto"
+        name: "perfil_produto"
+        fields:
+          - { label: "Foto do Produto", name: "foto", widget: "image" }
+          - { label: "Nome do Produto", name: "nome", widget: "string" }
+          - { label: "Valor do Produto (R$)", name: "valor", widget: "string" }
+          - { label: "Data e Hora", name: "data_hora", widget: "string" }
+          - { label: "Cidade e Estado", name: "cidade_estado", widget: "string" }
