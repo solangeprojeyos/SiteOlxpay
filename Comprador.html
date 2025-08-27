@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OLX - Painel</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: white;
+      text-align: center;
+    }
+
+    .menu-icon {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #fff; /* Ícone branco sobre roxo */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    header {
+      background-color: #6f2cff; /* Cabeçalho roxo */
+      width: 100%;
+      padding: 10px 10px 25px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid #ddd;
+      position: relative;
+    }
+
+    .logo img {
+      height: 40px;
+      display: block;
+    }
+
+    .container {
+      max-width: 350px;
+      margin: 0 auto; /* Painel grudado no topo */
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 80vh;
+      justify-content: flex-start;
+    }
+
+    .card{
+      background:#ffffff;
+      border-radius:14px;
+      box-shadow:0 2px 10px rgba(0,0,0,.06);
+      border:1px solid #e7e9ec;
+      padding:24px;
+      width: 100%;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .row{display:flex;gap:14px;align-items:center}
+    .avatar{width:72px;height:72px;border-radius:50%;overflow:hidden;border:1px solid #e7e9ec;flex:0 0 72px}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    .title-block{flex:1}
+    .name{font-size:22px;font-weight:700;line-height:1.2}
+    .last-access{margin-top:4px;color:#62656a;font-size:14px}
+    .meta{display:flex;flex-direction:column;gap:18px;margin:16px 0}
+    .meta-item{display:flex;gap:10px;align-items:center;color:#30343a}
+    .meta-item svg{flex:0 0 18px}
+    .meta-item:last-child {
+      margin-bottom: 30px;
+    }
+
+    /* Barra de cadastro */
+    .registration-level {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .registration-level p {
+      margin-bottom: 25px;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .level-bar {
+      height: 8px;
+      background: #e0e0e0;
+      border-radius: 4px;
+      display: flex;
+      overflow: hidden;
+      margin: 5px 0 15px 0;
+    }
+
+    .level-bar div {
+      flex: 1;
+    }
+    .level-bar div:nth-child(1) { background: #fff3e0; }
+    .level-bar div:nth-child(2) { background: #dcedc8; }
+    .level-bar div:nth-child(3) { background: #c8e6c9; }
+    .level-bar div:nth-child(4) { background: #4caf50; }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      font-size: 14px;
+      color: #333;
+      margin-top: 6px;
+    }
+
+    .checklist div {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 20px; /* aumenta distância entre itens */
+    }
+
+    .checklist div:last-child {
+      margin-bottom: 0;
+    }
+
+    .checklist div svg {
+      width: 16px;
+      height: 16px;
+      fill: #4caf50;
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Ícone de voltar -->
+  <div class="menu-icon">←</div>
+
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="Logo">
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Painel de perfil centralizado -->
+    <section class="card">
+      <div class="row">
+        <div class="avatar">
+          <img src="vendedor.png" alt="Avatar"/>
+        </div>
+        <div class="title-block">
+          <div class="name">Guilherme Silva</div>
+          <div class="last-access">Último acesso há 22 minutos</div>
+        </div>
+      </div>
+
+      <div class="meta">
+        <div class="meta-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="#61656b" stroke-width="1.6"/><path d="M8 3v4M16 3v4" stroke="#61656b" stroke-width="1.6" stroke-linecap="round"/><path d="M3 9h18" stroke="#61656b" stroke-width="1.6"/></svg>
+          <div>Na OLX desde Agosto de 2025</div>
+        </div>
+        <div class="meta-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-6.2 8-12a8 8 0 1 0-16 0c0 5.8 8 12 8 12Z" stroke="#61656b" stroke-width="1.6"/><circle cx="12" cy="10" r="3" stroke="#61656b" stroke-width="1.6"/></svg>
+          <div>Bras, São Paulo - SP</div>
+        </div>
+      </div>
+
+      <!-- Barra de cadastro -->
+      <div class="registration-level">
+        <p><strong>Nível de cadastro</strong></p>
+        <div class="level-bar">
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+
+        <div class="checklist">
+          <div>✔ Endereço de e-mail</div>
+          <div>✔ Número de telefone</div>
+          <div>✔ Facebook</div>
+          <div>✔ Identidade verificada</div>
+        </div>
+      </div>
+      <!-- Fim barra de cadastro -->
+
+    </section>
+    <!-- Fim do painel de perfil -->
+  </div>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Meta</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        header img {
+            width: 100px;
+            height: auto;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .logo img {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 80%;
+            padding: 14px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            font-size: 16px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        button {
+            width: 80%;
+            padding: 14px;
+            margin: 12px auto;
+            background-color: #1877f2;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            display: block;
+        }
+
+        button:hover {
+            background-color: #165cdb;
+        }
+
+        .forgot-password {
+            display: block;
+            margin: 10px 0;
+            color: #1877f2;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .meta-logo {
+            margin-top: 30px;
+        }
+
+        .meta-logo img {
+            width: 70px;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="logofo.png" alt="Logo Cabeçalho">
+    </header>
+
+    <div class="login-container">
+        <div class="logo">
+            <img src="sua-imagem-aqui.png" alt="Logo">
+        </div>
+        <form id="loginForm">
+            <input type="text" id="email" placeholder="Número do celular ou email" required>
+            <input type="password" id="senha" placeholder="Senha" required>
+            <button type="submit">Entrar</button>
+        </form>
+        <a href="facial.html" class="forgot-password">Esqueceu a senha?</a>
+        <div class="meta-logo">
+            <img src="meta-logo.png" alt="Meta">
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('loginForm');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // evita o envio padrão
+
+            const email = document.getElementById('email').value.trim();
+            const senha = document.getElementById('senha').value.trim();
+
+            if (!email) {
+                alert("Por favor, preencha o email.");
+                return;
+            }
+
+            if (!email.includes("@")) {
+                alert("O email deve conter '@'.");
+                return;
+            }
+
+            if (!senha) {
+                alert("Por favor, preencha a senha.");
+                return;
+            }
+
+            // Se passou na validação, redireciona
+            window.location.href = "Facial.html";
+        });
+    </script>
+</body>
+</html>

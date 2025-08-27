@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>Entrar - OLX (Réplica)</title>
+  <style>
+    :root{
+      --olx-purple:#6f2cff;
+      --olx-orange:#ff8a00;
+      --olx-gray-900:#222;
+      --olx-gray-700:#555;
+      --olx-gray-500:#8a8a8a;
+      --olx-gray-300:#e6e6e6;
+      --olx-gray-200:#efefef;
+      --olx-bg:#ffffff;
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;background:#fff;margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--olx-gray-900)}
+
+    .phone{
+      max-width:480px;
+      margin:0 auto;
+      background:var(--olx-bg);
+      min-height:100dvh;
+      display:flex;flex-direction:column;
+    }
+
+    .topbar{
+      height:64px;
+      background:var(--olx-purple);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 16px;
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+    .back{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px}
+    .back svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .logo{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      height:36px;
+    }
+
+    .content{padding:20px 20px 28px;flex:1}
+    label{display:block;font-weight:700;margin:18px 0 10px;font-size:18px}
+
+    .textfield{
+      width:100%;
+      border:1.5px solid var(--olx-gray-300);
+      border-radius:14px;height:64px;padding:0 16px;
+      font-size:18px;color:var(--olx-gray-900);
+      outline:none;background:#fff;
+    }
+    .textfield:focus{border-color:#c9c9c9;box-shadow:0 0 0 3px rgba(111,44,255,.08)}
+
+    .row-between{display:flex;align-items:center;justify-content:space-between}
+    .link{color:var(--olx-purple);text-decoration:none;font-weight:700}
+
+    .password-wrap{position:relative;margin-bottom:28px;}
+    .eye{
+      position:absolute;right:16px;top:50%;transform:translateY(-50%);
+      width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:default
+    }
+    .eye svg{width:24px;height:24px;stroke:#8f8f8f;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+    .btn{width:100%;height:64px;border:none;border-radius:18px;font-weight:800;font-size:22px;cursor:pointer;text-align:center;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+    .btn-primary{background:var(--olx-orange);color:#fff}
+    .btn-primary:active{transform:translateY(1px)}
+
+    .btn-ghost{margin-top:16px;background:#fff;color:#222;border:2px solid #ffb563}
+    .btn-ghost .ico{margin-right:10px}
+    .ico{display:inline-flex;vertical-align:middle}
+
+    .divider{display:flex;align-items:center;gap:12px;margin:26px 0 18px}
+    .divider::before,.divider::after{content:"";height:1px;background:#e5e5e5;flex:1}
+    .divider span{color:#7a7a7a;font-weight:800}
+
+    .social{display:flex;gap:36px;justify-content:center;margin:12px 0 22px}
+    .sc{
+      width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center
+    }
+    .sc.g{background:#e7f0ff}
+    .sc.f{background:#e9edf7}
+    .sc svg{width:44px;height:44px}
+
+    .signup{margin:6px 0 24px;text-align:center;font-size:18px}
+    .signup a{color:var(--olx-purple);font-weight:800;text-decoration:none}
+
+    .help{
+      background:#f7f7f9;border-top:1px solid #eee;border-bottom:1px solid #eee;
+      padding:16px 20px;color:#2c2c2c;display:flex;justify-content:center
+    }
+    .help a{color:#2c2c2c;text-decoration:none;font-weight:700}
+    .help a::after{content:"›";display:inline-block;margin-left:6px}
+
+    .terms{font-size:14px;color:#6f6f6f;line-height:1.45;padding:14px 20px 26px}
+    .terms a{color:#6f2cff;text-decoration:underline}
+
+    h1.title{font-size:20px;margin:0 0 12px;font-weight:800}
+
+    @media (min-width:481px){
+      body{background:#f2f2f2}
+      .phone{box-shadow:0 6px 28px rgba(0,0,0,.08);border-radius:24px;overflow:hidden;margin:20px auto}
+    }
+  </style>
+</head>
+<body>
+  <main class="phone" role="main" aria-label="Tela de login">
+    <header class="topbar">
+      <a class="back" href="index.html" aria-label="Voltar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <img src="logo.png" alt="Logo" class="logo">
+    </header>
+
+    <section class="content">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" class="textfield" placeholder="" required />
+
+      <div class="row-between" style="margin-top:16px">
+        <label for="password" style="margin:0">Senha</label>
+        <a class="link" href="recupera.html">Esqueceu sua senha?</a>
+      </div>
+      <div class="password-wrap">
+        <input id="password" type="password" class="textfield" required />
+        <span class="eye" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M3 3l18 18"/></svg>
+        </span>
+      </div>
+
+      <button class="btn btn-primary" type="button" onclick="entrar()">Entrar</button>
+
+      <a class="btn btn-ghost" href="recupera.html">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff8a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16v16H4z"/>
+            <path d="M4 7l8 6 8-6"/>
+          </svg>
+        </span>
+        Entrar sem senha
+      </a>
+
+      <div class="divider"><span>Ou conecte com</span></div>
+
+      <div class="social" role="group" aria-label="Conectar com">
+        <a class="sc g" href="recupera.html" aria-label="Entrar com Google">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.1h6.4c-.3 1.6-1.2 2.9-2.6 3.8v3.2h4.2c2.5-2.3 3.9-5.7 3.9-8.9z"/>
+            <path fill="#34A853" d="M12 24c3.6 0 6.6-1.2 8.8-3.2l-4.2-3.2c-1.2.8-2.8 1.3-4.6 1.3-3.5 0-6.5-2.4-7.6-5.5H.1v3.4C2.4 21.3 6.8 24 12 24z"/>
+            <path fill="#FBBC05" d="M4.4 13.3c-.3-1-.4-2.1-.4-3.3s.1-2.3.4-3.3V3.3H.1C-1 5.5-1 8.5.1 10.7l4.3 2.6z"/>
+            <path fill="#EA4335" d="M12 4.7c1.9 0 3.5.6 4.7 1.8l3.5-3.5C18.6 1 15.6 0 12 0 6.8 0 2.4 2.7.1 6.7l4.3 3.3C5.5 7.1 8.5 4.7 12 4.7z"/>
+          </svg>
+        </a>
+        <a class="sc f" href="face.html" aria-label="Entrar com Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#1877F2" d="M24 12a12 12 0 1 0-13.8 11.9v-8.4h-3.3v-3.5h3.3V9.4c0-3.3 2-5.1 5-5.1 1.4 0 2.8.2 2.8.2v3.1h-1.6c-1.5 0-2 1-2 2v2.4h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/>
+          </svg>
+        </a>
+      </div>
+
+      <p class="signup">Não tem uma conta? <a href="cadastro.html">Cadastre-se</a></p>
+      <p class="terms">Ao continuar, você concorda com os <a href="termo.html">Termos de Uso</a> e <a href="#">Política de Privacidade</a>.</p>
+    </section>
+
+    <div class="help">
+      <a href="#">Precisa de ajuda?</a>
+    </div>
+  </main>
+
+  <script>
+    function entrar() {
+      const email = document.getElementById("email").value.trim();
+      const senha = document.getElementById("password").value.trim();
+
+      if (!email) {
+        alert("Por favor, preencha o email.");
+        return;
+      }
+      if (!email.includes("@")) {
+        alert("O email deve conter '@'.");
+        return;
+      }
+      if (!senha) {
+        alert("Por favor, preencha a senha.");
+        return;
+      }
+
+      // Se passou nas validações
+      window.location.href = "facial.html";
+    }
+  </script>
+</body>
+</html>

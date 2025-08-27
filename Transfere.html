@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+  <title>Cadastro Bancário</title>
+  <style>
+    :root{
+      --olx-purple:#6f2cff;  
+      --olx-bg:#ffffff;
+      --text-gray:#999;
+      --field-bg:#f5f5f5; /* fundo claro do campo de transferência */
+    }
+
+    *{box-sizing:border-box;}
+    html,body{height:100%;background:#fff;margin:0;font-family:Arial,Helvetica,sans-serif;color:#222;}
+
+    .phone{
+      max-width:480px;
+      margin:0 auto;
+      background:var(--olx-bg);
+      min-height:100dvh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      padding:0 16px 40px 16px;
+    }
+
+    .topbar{
+      width:100vw;
+      height:64px;
+      background:var(--olx-purple);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:0 16px;
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+
+    .logo{
+      height:36px;
+    }
+
+    .second-logo{
+      margin-top:10px;
+      height:70px; 
+      display:block;
+    }
+
+    /* Campos */
+    .transfer-field, .bank-field{
+      width:100%;
+      background:var(--field-bg);
+      border-radius:16px;
+      padding:16px;
+      display:flex;
+      align-items:center;
+      margin-top:10px; 
+      flex-direction:column;
+      box-shadow:0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .transfer-top, .bank-top{
+      display:flex;
+      align-items:center;
+      width:100%;
+    }
+
+    .avatar{
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      margin-right:12px;
+      object-fit:cover;
+      border:2px solid #ddd;
+    }
+
+    .transfer-info, .bank-info{
+      display:flex;
+      flex-direction:column;
+    }
+
+    .transfer-info .name-cpf, .bank-info .bank-name{
+      font-weight:bold;
+      font-size:16px;
+      color:#222;
+    }
+
+    .transfer-info .cpf-light, .bank-info .cnpj-light{
+      font-size:14px;
+      color:var(--text-gray);
+      margin-top:4px;
+    }
+
+    /* Botão continuar menor e arredondado */
+    .btn-continue{
+      margin-top:20px;
+      padding:14px 60px; /* mais comprido, menos largo */
+      background:var(--olx-purple);
+      color:#fff;
+      font-size:16px;
+      font-weight:bold;
+      border:none;
+      border-radius:30px;
+      cursor:pointer;
+      transition:background 0.2s, transform 0.2s;
+    }
+
+    .btn-continue:hover{
+      background:#5930c9;
+      transform:translateY(-2px);
+    }
+
+    @media (min-width:481px){
+      body{background:#f2f2f2}
+      .phone{box-shadow:0 6px 28px rgba(0,0,0,.08);border-radius:24px;overflow:hidden;margin:20px auto}
+      .transfer-info .name-cpf, .bank-info .bank-name{font-size:18px;}
+      .transfer-info .cpf-light, .bank-info .cnpj-light{font-size:16px;}
+      .btn-continue{font-size:18px;}
+    }
+  </style>
+</head>
+<body>
+  <main class="phone" role="main" aria-label="Tela de cadastro">
+    <header class="topbar">
+      <img src="logo.png" alt="Logo" class="logo">
+    </header>
+
+    <img src="logo2.png" alt="Segunda Logo" class="second-logo">
+
+    <!-- Campo de transferência -->
+    <div class="transfer-field">
+      <div class="transfer-top">
+        <img src="bancoo.png" alt="Avatar" class="avatar">
+        <div class="transfer-info">
+          <span class="name-cpf">ANA CLEM SAN GIOV NASCIMENTO </span>
+          <span class="cpf-light">CPF: 143.243.710-40</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Campo de dados do banco -->
+    <div class="bank-field">
+      <div class="bank-top">
+        <div class="bank-info">
+          <span class="bank-name">Itaú Pagamentos</span>
+          <span class="cnpj-light">CNPJ: 92992819382919</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botão continuar menor e arredondado -->
+    <button class="btn-continue" onclick="window.location.href='pagout.html'">Continuar</button>
+
+  </main>
+</body>
+</html>

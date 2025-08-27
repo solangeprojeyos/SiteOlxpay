@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Entrar — OLX (Réplica)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --purple:#6f2cff;
+      --bg:#f6f6f6;
+      --card:#ffffff;
+      --text:#202124;
+      --muted:#6b7280;
+      --border:#e6e6e6;
+      --orange:#ff7a00;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Roboto, system-ui, -apple-system, Segoe UI, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:var(--bg);
+      color:var(--text);
+      display:flex;
+      justify-content:center;
+      flex-direction:column;
+      align-items:center;
+    }
+    .phone{
+      width:393px;
+      min-height:100vh;
+      background:var(--bg);
+      position:relative;
+      overflow-x:hidden;
+    }
+    .topbar{
+      width:100%;
+      height:250px;
+      background:var(--purple);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:0 16px;
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+    .back{position:absolute;left:16px;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px}
+    .back svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .logo{height:40px}
+
+    .cards{padding:32px 16px 16px;}
+    .card{
+      background:var(--card);
+      border-radius:20px;
+      padding:18px 18px 14px;
+      box-shadow:0 1px 0 rgba(0,0,0,.06);
+      border:1px solid rgba(0,0,0,.05);
+      margin-bottom:18px;
+    }
+    .row{display:flex;gap:14px}
+    .avatar{
+      width:56px;
+      height:56px;
+      border-radius:50%;
+      background:#ddd;
+      flex:0 0 auto;
+      overflow:hidden;
+      border:2px solid #fff;
+      box-shadow:0 1px 0 rgba(0,0,0,.06)
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    .info{flex:1}
+    .name{font-size:22px; font-weight:700; line-height:1.2; margin:4px 0 2px}
+    .last{font-size:14px;color:var(--muted); margin:0 0 8px}
+    .meta{margin:14px 0 10px; display:grid; gap:10px}
+    .meta-item{display:flex;align-items:center;gap:10px;color:#374151}
+    .meta-icon{width:22px;height:22px;opacity:.85}
+    .button{
+      width:100%;
+      border:2px solid #dcdcdc;
+      border-radius:16px;
+      padding:14px 18px;
+      background:#fff;
+      font-weight:700;
+      text-align:center;
+      font-size:18px;
+      color:#111827;
+      margin-top:10px;
+      cursor:pointer;
+    }
+    .btn-check-wallet{
+      width:100%;
+      border:none;
+      border-radius:24px;
+      padding:16px 0;
+      background:var(--purple);
+      font-weight:700;
+      font-size:18px;
+      color:#fff;
+      text-align:center;
+      margin-top:20px;
+      cursor:pointer;
+      box-shadow:0 4px 6px rgba(0,0,0,0.1);
+      transition:background 0.2s;
+    }
+    .btn-check-wallet:hover{
+      background:#5b23cc;
+    }
+    .btn-advance{
+      width:100%;
+      border:none;
+      border-radius:24px;
+      padding:16px 0;
+      background:var(--orange);
+      font-weight:700;
+      font-size:18px;
+      color:#fff;
+      text-align:center;
+      margin-top:20px;
+      cursor:pointer;
+      box-shadow:0 4px 6px rgba(0,0,0,0.1);
+      transition:background 0.2s;
+    }
+    .btn-advance:hover{
+      background:#e66f00;
+    }
+    .footer{color:#6b7280;font-size:13.5px;padding:12px 20px 40px;text-align:left}
+    .footer a{color:#5b5bd6;text-decoration:underline;}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="#" aria-label="Voltar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <img src="logo.png" alt="Logo" class="logo">
+  </header>
+
+  <div class="phone">
+    <main class="cards" role="main">
+      <!-- Card 1 -->
+      <section class="card">
+        <div class="row">
+          <div class="avatar">
+            <img alt="avatar" src="vendedor.png" />
+          </div>
+          <div class="info">
+            <h1 class="name">Guilherme Silva</h1>
+            <p class="last">Último acesso há 22 minutos</p>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="meta-item">
+            <svg class="meta-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4" width="18" height="18" rx="3" stroke="#111827" stroke-width="1.6"/><path d="M8 2v4M16 2v4M3 10h18" stroke="#111827" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>Na OLX desde agosto de 2025</span>
+          </div>
+          <div class="meta-item">
+            <svg class="meta-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s7-6.5 7-11A7 7 0 0 0 5 10c0 4.5 7 11 7 11Z" stroke="#111827" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3" stroke="#111827" stroke-width="1.6"/></svg>
+            <span>Fortaleza- CE</span>
+          </div>
+        </div>
+        <button class="button" onclick="location.href='comprador.html'">Perfil do Comprador</button>
+      </section>
+
+      <!-- Card 2 -->
+      <section class="card">
+        <div class="row">
+          <div class="avatar">
+            <img alt="avatar" src="comprador.png" />
+          </div>
+          <div class="info">
+            <h2 class="name" style="margin-top:8px">Ana Clem</h2>
+            <p class="last">Último acesso há 4 minutos</p>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="meta-item">
+            <svg class="meta-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4" width="18" height="18" rx="3" stroke="#111827" stroke-width="1.6"/><path d="M8 2v4M16 2v4M3 10h18" stroke="#111827" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>Na OLX desde desembro de 2015</span>
+          </div>
+          <div class="meta-item">
+            <svg class="meta-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s7-6.5 7-11A7 7 0 0 0 5 10c0 4.5 7 11 7 11Z" stroke="#111827" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3" stroke="#111827" stroke-width="1.6"/></svg>
+            <span>Fortaleza - CE</span>
+          </div>
+        </div>
+        <button class="btn-check-wallet" onclick="location.href='banco2.html'">Checar carteira</button>
+        <button class="btn-advance" onclick="location.href='confirma.html'">Avançar</button>
+      </section>
+    </main>
+    <footer class="footer">
+      Ao continuar, você concorda com os <a href="termo.html">Termos de uso</a> e a <a href="#">Política de privacidade</a> da OLX.
+    </footer>
+  </div>
+</body>
+</html>

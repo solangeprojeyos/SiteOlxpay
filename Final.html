@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>Página Nova - OLX (Réplica)</title>
+  <style>
+    :root{
+      --olx-purple:#6f2cff;
+      --olx-orange:#ff8a00;
+      --olx-gray-900:#222;
+      --olx-gray-500:#8a8a8a;
+      --olx-bg:#ffffff;
+    }
+    *{box-sizing:border-box;}
+    html,body{
+      height:100%;
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      color:var(--olx-gray-900);
+      background:#f6f6f6;
+      display:flex;
+      justify-content:center;
+    }
+
+    .phone{
+      max-width:480px;
+      width:100%;
+      background:var(--olx-bg);
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      border-radius:20px;
+      box-shadow:0 6px 24px rgba(0,0,0,0.1);
+      overflow:hidden;
+    }
+
+    .topbar{
+      height:64px;
+      background:var(--olx-purple);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:0 16px;
+    }
+    .logo{height:36px;}
+
+    .content{
+      padding:20px;
+      flex:1;
+      text-align:center;
+    }
+
+    .product-img{
+      width:90%;
+      max-width:400px;
+      height:auto;
+      border-radius:16px;
+      object-fit:contain;
+      margin:20px auto;
+      display:block;
+      box-shadow:0 4px 12px rgba(0,0,0,0.15);
+      border:4px solid #fff;
+    }
+
+    .btn{
+      width:100%;
+      height:56px;
+      border:none;
+      border-radius:14px;
+      font-weight:700;
+      font-size:20px;
+      cursor:pointer;
+      margin-top:20px;
+    }
+    .btn-primary{
+      background:var(--olx-orange);
+      color:#fff;
+      transition:transform .1s ease;
+    }
+    .btn-primary:active{
+      transform:translateY(1px);
+    }
+
+    .terms{
+      font-size:14px;
+      color:#6f6f6f;
+      line-height:1.45;
+      padding:8px 20px 26px;
+      text-align:center;
+    }
+    .terms a{color:#6f2cff;text-decoration:underline;}
+  </style>
+</head>
+<body>
+  <main class="phone" role="main" aria-label="Nova página">
+    <!-- Topbar -->
+    <header class="topbar">
+      <img src="logo.png" alt="Logo" class="logo">
+    </header>
+
+    <section class="content">
+      <!-- Imagem central -->
+      <img src="produto.png" alt="Produto" class="product-img">
+
+      <!-- Botão Avançar -->
+      <button class="btn btn-primary" type="button"
+        onclick="window.location.href='liga.html'">
+        Avançar
+      </button>
+    </section>
+
+    <footer class="terms">
+      Ao prosseguir, você concorda com nossos <a href="termo.html">Termos de Serviço</a> e confirma que leu nossa <a href="#">Política de Privacidade</a>.
+    </footer>
+  </main>
+</body>
+</html>

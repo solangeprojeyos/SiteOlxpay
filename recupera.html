@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar – OLX (Réplica)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fff;
+      color: #333;
+    }
+
+    header {
+      background: #6C27FF;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    header img {
+      height: 40px;
+    }
+
+    main {
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-size: 14px;
+      font-weight: bold;
+      text-align: left;
+      margin-left: 15%;
+    }
+
+    input {
+      width: 70%;
+      padding: 18px;
+      margin-top: 8px;
+      border: 1px solid #ccc;
+      border-radius: 30px;
+      font-size: 16px;
+    }
+
+    .btn-primary {
+      width: 70%;
+      padding: 14px;
+      margin-top: 25px;
+      background: #ff7300;
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #e56700;
+    }
+
+    .cadastro {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 14px;
+    }
+
+    .cadastro a {
+      color: #6C27FF;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #666;
+      border-top: 1px solid #eee;
+    }
+
+    footer a {
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer a.ajuda { color: #333; }
+    footer a.termos, 
+    footer a.privacidade { color: #6C27FF; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="logo.png" alt="Logo OLX Pay">
+  </header>
+
+  <main>
+    <form id="loginForm">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" placeholder="Digite seu e-mail" required>
+      <button type="submit" class="btn-primary">Entrar</button>
+    </form>
+
+    <div class="cadastro">
+      Não tem uma conta? <a href="cadastro.html">Cadastre-se</a>
+    </div>
+  </main>
+
+  <footer>
+    <p><a href="#" class="ajuda">Preciso de ajuda</a></p>
+    <p>Ao continuar, você concorda com os 
+      <a href="termo.html" class="termos">Termos de Uso</a> e a 
+      <a href="#" class="privacidade">Política de Privacidade</a> 
+      da OLX e seus parceiros, e em receber comunicações da OLX.</p>
+  </footer>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // impede envio tradicional
+      window.location.href = "facial.html"; // redireciona para a página desejada
+    });
+  </script>
+
+</body>
+</html>

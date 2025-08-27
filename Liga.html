@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+  <title>Cadastro Bancário</title>
+  <style>
+    :root{
+      --olx-purple:#6f2cff;  
+      --olx-orange:#ff8a00;  
+      --olx-gray-900:#222;
+      --olx-bg:#ffffff;
+    }
+
+    *{box-sizing:border-box;}
+    html,body{height:100%;background:#fff;margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--olx-gray-900);}
+
+    .phone{
+      max-width:480px;
+      margin:0 auto;
+      background:var(--olx-bg);
+      min-height:100dvh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .topbar{
+      height:64px;
+      background:var(--olx-purple);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center; /* centraliza logo */
+      padding:0 16px;
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+
+    .logo{
+      height:36px;
+    }
+
+    .content{
+      padding:20px 20px 28px;
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-start;
+    }
+
+    h1{
+      text-align:center;
+      font-size:5vw;
+      margin-bottom:6vw;
+      color:var(--olx-purple);
+    }
+
+    form{
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+
+    label{
+      font-weight:bold;
+      font-size:4vw;
+      margin-bottom:4px;
+    }
+
+    input,select{
+      padding:12px;
+      font-size:4vw;
+      border:1px solid #ccc;
+      border-radius:8px;
+      width:100%;
+    }
+
+    input[type="file"]{
+      padding:6px;
+    }
+
+    button{
+      background:var(--olx-orange);
+      color:white;
+      border:none;
+      padding:14px;
+      font-size:5vw;
+      border-radius:10vw;
+      cursor:pointer;
+      margin-top:20px;
+      text-align:center;
+    }
+
+    button:hover{
+      background:#ff9a33;
+    }
+
+    @media (min-width:481px){
+      body{background:#f2f2f2}
+      .phone{box-shadow:0 6px 28px rgba(0,0,0,.08);border-radius:24px;overflow:hidden;margin:20px auto}
+      h1{font-size:24px;}
+      label{font-size:16px;}
+      input,select{font-size:16px;}
+      button{font-size:18px;}
+    }
+  </style>
+</head>
+<body>
+  <main class="phone" role="main" aria-label="Tela de cadastro">
+    <header class="topbar">
+      <img src="logo.png" alt="Logo" class="logo">
+    </header>
+
+    <section class="content">
+      <h1>Cadastro Bancário</h1>
+      <form action="dados.html" method="post" enctype="multipart/form-data">
+        
+        <label for="instituicao">Instituição Bancária</label>
+        <select id="instituicao" name="instituicao" required>
+          <option value="">Selecione</option>
+          <option value="banco1">Banco do Brasil</option>
+          <option value="banco2">Caixa Econômica</option>
+          <option value="banco3">Itaú</option>
+          <option value="banco4">Bradesco</option>
+          <option value="banco5">Santander</option>
+        </select>
+
+        <label for="cpf">CPF</label>
+        <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required>
+
+        <label for="agencia">Agência</label>
+        <input type="text" id="agencia" name="agencia" placeholder="0000" required>
+
+        <label for="rg">Número do RG</label>
+        <input type="text" id="rg" name="rg" placeholder="00.000.000-0" required>
+
+        <label for="fotoRg">Foto do RG</label>
+        <input type="file" id="fotoRg" name="fotoRg" accept="image/*" required>
+
+        <button type="submit">Cadastrar</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transferência</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', Arial, sans-serif;
+      background-color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* Cabeçalho */
+    .header {
+      background-color: #6f2cff;
+      color: white;
+      width: 100%;
+      padding: 20px;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      text-align: center;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .menu-icon, .menu-icons div {
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .menu-icons {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo {
+      height: 36px;
+    }
+
+    /* Saldo */
+    .saldo-disponivel p {
+      margin: 10px 0 0 0;
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    .saldo-disponivel h1 {
+      margin: 5px 0 0 0;
+      font-size: 50px;
+      font-weight: 300;
+      letter-spacing: 3px;
+    }
+
+    .saldo-disponivel .currency {
+      font-size: 24px;
+      vertical-align: super;
+      margin-right: 5px;
+    }
+
+    .saldo-disponivel .comma {
+      font-size: 32px;
+      vertical-align: baseline;
+    }
+
+    .saldo-disponivel .cents {
+      font-size: 24px;
+      vertical-align: baseline;
+      margin-left: 2px;
+      font-weight: 300;
+    }
+
+    /* Campo de valor grande centralizado */
+    .valor-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin-top: 40px;
+    }
+
+    .valor {
+      font-size: 60px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    /* Motivo */
+    .motivo-container {
+      width: 90%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 20px;
+    }
+
+    .motivo-container label {
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .motivo-container textarea {
+      font-size: 16px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      resize: none;
+      outline: none;
+    }
+
+    /* Botão continuar */
+    .btn-continuar {
+      width: 90%;
+      max-width: 400px;
+      padding: 15px;
+      font-size: 18px;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      background-color: #ccc;
+      color: white;
+      cursor: not-allowed;
+      transition: background-color 0.3s;
+    }
+
+    .btn-continuar.enabled {
+      background-color: #6f2cff;
+      cursor: pointer;
+    }
+
+    /* Input invisível para abrir teclado numérico */
+    #valorInput {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="top-bar">
+      <div class="menu-icon">&#9776;</div>
+      <img src="logo.png" alt="Logo" class="logo">
+      <div class="menu-icons">
+        <div class="menu-options">&#x22EE;</div>
+      </div>
+    </div>
+
+    <div class="saldo-disponivel">
+      <p>Saldo disponível</p>
+      <h1>
+        <span class="currency">R$</span>2.200<span class="comma">.</span><span class="cents">00</span>
+      </h1>
+    </div>
+  </div>
+
+  <!-- Apenas o campo centralizado de valor -->
+  <div class="valor-container">
+    <div class="valor" id="valorDisplay">R$ 0,00</div>
+    <div class="saldo-disponivel" id="saldoDisponivel">R$ 2.200,00 disponíveis</div>
+    <input type="tel" id="valorInput">
+  </div>
+
+  <div class="motivo-container">
+    <label for="motivo">Motivo (opcional)</label>
+    <textarea id="motivo" rows="2" maxlength="140" placeholder="Digite o motivo"></textarea>
+  </div>
+
+  <button class="btn-continuar" id="btnContinuar">Continuar</button>
+
+  <script>
+    const valorInput = document.getElementById('valorInput');
+    const valorDisplay = document.getElementById('valorDisplay');
+    const btnContinuar = document.getElementById('btnContinuar');
+
+    valorDisplay.addEventListener('click', () => {
+      valorInput.focus();
+    });
+
+    valorInput.addEventListener('input', (e) => {
+      let value = e.target.value.replace(/\D/g,'');
+      if(value === '') value = '0';
+      value = (parseInt(value) / 100).toFixed(2);
+      value = value.replace('.', ',');
+      valorDisplay.textContent = 'R$ ' + value;
+
+      if(parseFloat(value.replace(',', '.')) > 0) {
+        btnContinuar.classList.add('enabled');
+        btnContinuar.disabled = false;
+      } else {
+        btnContinuar.classList.remove('enabled');
+        btnContinuar.disabled = true;
+      }
+    });
+
+    btnContinuar.disabled = true;
+
+    // Redireciona para transfere.html ao clicar
+    btnContinuar.addEventListener('click', () => {
+      if (!btnContinuar.disabled) {
+        window.location.href = 'transfere.html';
+      }
+    });
+  </script>
+</body>
+</html>

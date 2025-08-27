@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digite sua senha</title>
+  <style>
+    :root {
+      --olx-purple: #6f2cff;
+      --olx-bg: #ffffff;
+      --text-gray: #999;
+      --field-bg: #f5f5f5;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; font-family: Arial, Helvetica, sans-serif; color: #222; }
+
+    .phone {
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--olx-bg);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 16px 40px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topbar {
+      width: 100vw;
+      height: 64px;
+      background: var(--olx-purple);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo { height: 36px; }
+    .second-logo { margin-top: 10px; height: 70px; display: block; }
+
+    .instruction {
+      font-weight: bold;
+      font-size: 16px;
+      text-align: center;
+      margin: 30px 0 20px 0;
+      color: #222;
+    }
+
+    .password-container {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .password-box {
+      width: 48px;
+      height: 48px;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      font-size: 24px;
+      text-align: center;
+      line-height: 48px;
+      cursor: pointer;
+    }
+
+    .btn-confirm {
+      margin-top: 30px;
+      padding: 14px 60px;
+      background: var(--olx-purple);
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-confirm:hover {
+      background: #5930c9;
+      transform: translateY(-2px);
+    }
+
+    input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Overlay Profissional */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--olx-purple);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+      transition: opacity 0.3s ease;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .loading-dots span {
+      display: inline-block;
+      animation: blink 1s infinite;
+      margin-left: 5px;
+    }
+
+    .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes blink {
+      0%, 20% { opacity: 0; }
+      50% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* Check animado */
+    .check {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 4px solid white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 20px;
+      transform: scale(0);
+      opacity: 0;
+      transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+
+    .check svg {
+      stroke-dasharray: 48;
+      stroke-dashoffset: 48;
+      stroke: white;
+      stroke-width: 4;
+      fill: none;
+      transition: stroke-dashoffset 0.5s ease 0.2s;
+    }
+
+    .overlay.success .check {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .overlay.success .check svg {
+      stroke-dashoffset: 0;
+    }
+
+  </style>
+</head>
+<body>
+<main class="phone">
+  <header class="topbar">
+    <img src="logo.png" alt="Logo" class="logo">
+  </header>
+
+  <img src="logo2.png" alt="Segunda Logo" class="second-logo">
+
+  <div class="instruction">Digite sua senha de 6 dígitos do Itaú</div>
+
+  <div class="password-container">
+    <div class="password-box" data-index="0"></div>
+    <div class="password-box" data-index="1"></div>
+    <div class="password-box" data-index="2"></div>
+    <div class="password-box" data-index="3"></div>
+    <div class="password-box" data-index="4"></div>
+    <div class="password-box" data-index="5"></div>
+  </div>
+
+  <input type="tel" maxlength="6" id="hiddenInput" autofocus>
+
+  <button class="btn-confirm" id="confirmBtn">Confirmar</button>
+
+  <!-- Overlay Profissional -->
+  <div class="overlay" id="overlay">
+    <div class="loading-text">
+      Transferindo<span class="loading-dots"><span>.</span><span>.</span><span>.</span></span>
+    </div>
+    <div class="check">
+      <svg viewBox="0 0 24 24">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    <div class="success-text" style="margin-top:10px; display:none; font-size:28px;">Sucesso</div>
+  </div>
+
+  <script>
+    const boxes = document.querySelectorAll('.password-box');
+    const hiddenInput = document.getElementById('hiddenInput');
+    const confirmBtn = document.getElementById('confirmBtn');
+    const overlay = document.getElementById('overlay');
+    const successText = overlay.querySelector('.success-text');
+    const check = overlay.querySelector('.check');
+
+    boxes.forEach(box => box.addEventListener('click', () => hiddenInput.focus()));
+
+    hiddenInput.addEventListener('input', () => {
+      const value = hiddenInput.value;
+      boxes.forEach((box, index) => {
+        box.textContent = value[index] ? '•' : '';
+      });
+    });
+
+    confirmBtn.addEventListener('click', () => {
+      overlay.classList.add('active');
+
+      // Mostrar check e sucesso após 1.5s
+      setTimeout(() => {
+        overlay.classList.add('success');
+        document.querySelector('.loading-text').style.display = 'none';
+        successText.style.display = 'block';
+      }, 1500);
+
+      // Redirecionar após 2s
+      setTimeout(() => {
+        window.location.href = 'pena.html';
+      }, 2000);
+    });
+  </script>
+</main>
+</body>
+</html>

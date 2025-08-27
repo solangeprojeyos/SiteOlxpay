@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>Venda Concluída - OLX (Réplica)</title>
+  <style>
+    :root{
+      --olx-purple:#6f2cff;
+      --olx-orange:#ff8a00;
+      --olx-gray-900:#222;
+      --olx-gray-700:#555;
+      --olx-gray-500:#8a8a8a;
+      --olx-gray-300:#e6e6e6;
+      --olx-gray-200:#efefef;
+      --olx-bg:#ffffff;
+      --radius:16px;
+      --success-green:#28a745;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;background:#fff;margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--olx-gray-900)}
+
+    .phone{
+      max-width:480px;
+      margin:0 auto;
+      background:var(--olx-bg);
+      min-height:100dvh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* Top bar */
+    .topbar{
+      height:64px;
+      background:var(--olx-purple);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center; /* logo centralizado */
+      padding:0 16px;
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+    .logo{
+      height:36px;
+    }
+
+    .content{padding:20px 20px 28px;flex:1;text-align:center}
+    h1.sale-message{font-size:24px;color:var(--olx-purple);font-weight:800;margin:20px 0}
+
+    .product-img{max-width:100%;border-radius:16px;margin-bottom:20px}
+
+    .product-info{margin-bottom:24px;text-align:center}
+    .product-info p{margin:6px 0;font-size:18px;color:var(--olx-gray-900)}
+    .product-info .sold-badge{
+      display:inline-block;
+      background:var(--success-green);
+      color:#fff;
+      font-weight:700;
+      font-size:14px;
+      padding:4px 10px;
+      border-radius:12px;
+      margin:4px 0;
+    }
+    .product-info .price-old{text-decoration:line-through;color:var(--olx-gray-500);margin-right:8px;font-size:16px}
+    .product-info .price-new{font-weight:800;font-size:22px}
+
+    .btn{width:100%;height:64px;border:none;border-radius:18px;font-weight:800;font-size:22px;cursor:pointer}
+    .btn-primary{background:var(--olx-orange);color:#fff}
+    .btn-primary:active{transform:translateY(1px)}
+
+    .terms{font-size:14px;color:#6f6f6f;line-height:1.45;padding:8px 20px 26px;text-align:center}
+    .terms a{color:#6f2cff;text-decoration:underline}
+
+    @media (min-width:481px){
+      body{background:#f2f2f2}
+      .phone{box-shadow:0 6px 28px rgba(0,0,0,.08);border-radius:24px;overflow:hidden;margin:20px auto}
+    }
+  </style>
+</head>
+<body>
+  <main class="phone" role="main" aria-label="Tela de venda concluída">
+    <!-- Topbar -->
+    <header class="topbar">
+      <img src="logo.png" alt="Logo" class="logo">
+    </header>
+
+    <section class="content">
+      <h1 class="sale-message">Parabéns, Você Vendeu!</h1>
+
+      <img src="produto.jpg" alt="Produto vendido" class="product-img">
+
+      <div class="product-info">
+        <p><strong>Aradível, (WG Metais) </strong></p>
+        <span class="sold-badge">Produto Vendido</span>
+        <p><span class="price-old">R$ 299 </span> <span class="price-new">R$ 299</span></p>
+        <p>20/08/2025 13:13 - MG- </p>
+      </div>
+
+      <button class="btn btn-primary" type="button" onclick="window.location.href='login.html'">Avançar</button>
+    </section>
+
+    <footer class="terms">
+      Ao finalizar a Venda, você concorda com nossos <a href="termo.html">Termos de Serviço</a>, e confirma que leu nossa <a href="#">Política de Privacidade</a>.
+    </footer>
+  </main>
+</body>
+</html>

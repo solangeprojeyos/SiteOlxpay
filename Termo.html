@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Termos e Condições Gerais de Uso da OLX</title>
+  <style>
+    :root{
+      --olx-purple:#6a00ff;
+      --olx-dark:#1d1d1f;
+      --olx-text:#33363f;
+      --olx-muted:#6b7280;
+      --olx-border:#e5e7eb;
+      --olx-bg:#ffffff;
+      --olx-accent:#ff9800;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      color:var(--olx-text);
+      background:var(--olx-bg);
+    }
+    .wrap{
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(16px, 4vw, 28px);
+    }
+    header.topbar{
+      display:flex;
+      align-items:center;
+      margin-bottom:20px;
+    }
+    header.topbar img{
+      height:36px;
+      width:auto;
+    }
+    .crumbs{font-size:.95rem; margin:4px 0 18px; color:var(--olx-purple);}
+    .crumbs a{color:var(--olx-purple); text-decoration:none}
+    .crumbs a:hover{text-decoration:underline}
+
+    h1{
+      font-size: clamp(28px, 6vw, 44px);
+      line-height:1.15; margin: 0 0 8px; color:var(--olx-dark);
+      font-weight: 800;
+      letter-spacing:-.02em;
+    }
+    .update{color:var(--olx-muted); margin: 8px 0 22px; font-size:1rem}
+
+    p{font-size:1.075rem; line-height:1.7; margin: 0 0 16px}
+
+    .divider{height:1px; background:var(--olx-border); margin:26px 0}
+
+    .feedback{display:flex; flex-direction:column; gap:16px;}
+    .feedback h3{margin:0; font-weight:700; color:var(--olx-dark)}
+
+    .btn-row{display:flex; gap:14px; flex-wrap:wrap}
+
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      border:2px solid var(--olx-accent); color:var(--olx-accent);
+      background:#fff; border-radius:999px; padding:14px 22px; font-weight:700;
+      cursor:pointer; transition: all .18s ease; font-size:1.05rem;
+    }
+    .btn:hover{background: #fff7e6}
+    .btn svg{width:22px; height:22px; flex:0 0 22px}
+
+    .article-card{background: #fff; border-radius: 16px;}
+
+    @media (max-width:420px){
+      .btn{width:calc(50% - 7px); justify-content:center}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <img src="OLX_New_Logo.png" alt="Logo OLX">
+    </header>
+
+    <nav class="crumbs" aria-label="breadcrumb">
+      <a href="index.html">Início</a>
+    </nav>
+
+    <article class="article-card" aria-labelledby="title">
+      <header>
+        <h1 id="title">Termos e Condições Gerais de Uso<br>da OLX</h1>
+        <div class="update">(Atualização em 27 de Fevereiro de 2025)</div>
+      </header>
+
+      <section>
+        <p>Olá! Que bom que você chegou até aqui. É muito importante para nós que os usuários da OLX conheçam os Termos e Condições Gerais de Uso (T&amp;C), pois trazemos informações necessárias para que usuários do site, sejam compradores, vendedores ou anunciantes, tenham uma boa experiência ao utilizar a plataforma da OLX. Usar o Site implica na compreensão, aceitação e vinculação automática a este T&amp;C. Se Você não concordar com quaisquer condições previstas neste T&amp;C, poderá deixar de utilizar o Site.</p>
+      </section>
+
+      <div class="divider"></div>
+
+      <section class="feedback" aria-labelledby="fb-title">
+        <h3 id="fb-title">Esse artigo foi útil?</h3>
+        <div class="btn-row">
+          <button class="btn" type="button" aria-label="Sim">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span>Sim</span>
+          </button>
+
+          <button class="btn" type="button" aria-label="Não">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+            <span>Não</span>
+          </button>
+        </div>
+      </section>
+    </article>
+
+  </main>
+</body>
+</html>

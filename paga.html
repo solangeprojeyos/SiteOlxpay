@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>Venda Concluída - OLX (Réplica)</title>
+  <style>
+    :root{
+      --olx-purple:#6f2cff;
+      --olx-orange:#ff8a00;
+      --olx-gray-900:#222;
+      --olx-gray-500:#8a8a8a;
+      --olx-bg:#ffffff;
+      --success-green:#28a745;
+    }
+    *{box-sizing:border-box}
+    html,body{
+      height:100%;
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      color:var(--olx-gray-900);
+      background: #f6f6f6; 
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .phone{
+      max-width:480px;
+      width:100%;
+      margin:20px;
+      background:var(--olx-bg);
+      min-height:90dvh;
+      display:flex;
+      flex-direction:column;
+      border-radius:20px;
+      box-shadow:0 6px 24px rgba(0,0,0,0.1);
+      overflow:hidden;
+    }
+
+    .topbar{
+      height:64px;
+      background:var(--olx-purple);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center; 
+      padding:0 16px;
+    }
+    .logo{height:36px;}
+
+    .content{
+      padding:20px;
+      flex:1;
+      text-align:center
+    }
+    h1.sale-message{
+      font-size:24px;
+      color:var(--olx-purple);
+      font-weight:800;
+      margin:20px 0
+    }
+
+    .product-img{
+      width:220px;
+      height:220px;
+      border-radius:16px;
+      object-fit:cover;
+      margin:20px auto 10px;
+      display:block;
+      box-shadow:0 4px 12px rgba(0,0,0,0.15);
+      border:4px solid #fff;
+    }
+
+    .code-box{
+      background:#f7f7f7;
+      border:1px solid #ddd;
+      border-radius:10px;
+      padding:10px 14px;
+      margin:10px auto 16px;
+      font-family:monospace;
+      font-size:15px;
+      color:#333;
+      display:inline-block;
+    }
+
+    .copy-btn{
+      background:var(--olx-purple);
+      color:#fff;
+      font-size:14px;
+      padding:6px 12px;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      margin-bottom:20px;
+      transition: background 0.2s;
+    }
+    .copy-btn:hover{
+      background:#5721c4;
+    }
+
+    .product-info{
+      margin-bottom:24px;
+      text-align:center
+    }
+    .product-info p{
+      margin:6px 0;
+      font-size:18px;
+      color:var(--olx-gray-900)
+    }
+    .product-info .sold-badge{
+      display:inline-block;
+      background:var(--success-green);
+      color:#fff;
+      font-weight:700;
+      font-size:14px;
+      padding:4px 10px;
+      border-radius:12px;
+      margin:4px 0;
+    }
+
+    .btn{
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      display:block;
+      margin:0 auto 20px;
+    }
+    .btn-primary{
+      background: var(--olx-orange);
+      color: #fff;
+      transition: transform 0.1s ease;
+      height: 36px;           /* altura menor */
+      font-size: 14px;        /* texto menor */
+      border-radius: 18px;    /* bordas arredondadas */
+      width: 70%;             /* largura menor */
+    }
+    .btn-primary:active{
+      transform:translateY(1px)
+    }
+
+    .terms{
+      font-size:14px;
+      color:#6f6f6f;
+      line-height:1.45;
+      padding:8px 20px 26px;
+      text-align:center
+    }
+    .terms a{color:#6f2cff;text-decoration:underline}
+  </style>
+</head>
+<body>
+  <main class="phone" role="main" aria-label="Tela de venda concluída">
+    <header class="topbar">
+      <img src="logo.png" alt="Logo" class="logo">
+    </header>
+
+    <section class="content">
+      <h1 class="sale-message">Taxa de liberação Olx Pay!</h1>
+
+      <img src="qrcode.png" alt="QR Code" class="product-img">
+
+      <div class="code-box" id="qrCodeTexto">00020126860014br.gov.bcb.pix2564pix.bancoe2.com.br/qr/v3/at/20a0e68c-be34-45c8-90d3-271eea34ed245204000053039865802BR5913NOVA_BET_LTDA6010SANTA_RITA62070503***63046A90</div><br>
+      <button class="copy-btn" onclick="copiarCodigo()">Copiar código</button>
+
+      <div class="product-info">
+        <p><strong>Copie e cole ou escaneie o QR Code </strong></p>
+        <span class="sold-badge">Taxa sobre venda</span>
+        <p>Valor único  R$ 99,99 </p>
+      </div>
+
+      <!-- Botão menor e arredondado -->
+      <button class="btn btn-primary" type="button" onclick="window.location.href='final.html'">Pagamento Realizado</button>
+    </section>
+
+    <footer class="terms">
+      Ao finalizar a Venda, você concorda com nossos <a href="termo.html">Termos de Serviço</a>, e confirma que leu nossa <a href="#">Política de Privacidade</a>.
+    </footer>
+  </main>
+
+  <script>
+    function copiarCodigo(){
+      const codigo = document.getElementById("qrCodeTexto").innerText;
+      navigator.clipboard.writeText(codigo).then(()=>{
+        alert("Código copiado!");
+      });
+    }
+  </script>
+</body>
+</html>

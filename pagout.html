@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+  <title>Cadastro Bancário</title>
+  <style>
+    :root{
+      --olx-purple:#6f2cff;  
+      --olx-bg:#ffffff;
+      --text-gray:#999;
+      --bank-purple:#6f2cff;
+    }
+
+    *{box-sizing:border-box;}
+    html,body{height:100%;background:#fff;margin:0;font-family:Arial,Helvetica,sans-serif;color:#222;}
+
+    body {
+      padding-top: 64px; /* espaço para o topo fixo */
+    }
+
+    .phone{
+      max-width:480px;
+      margin:0 auto;
+      background:var(--olx-bg);
+      min-height:100dvh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      padding:20px 16px;
+    }
+
+    .topbar{
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height:64px;
+      background:var(--olx-purple);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:10;
+    }
+
+    .logo{
+      height:36px;
+    }
+
+    .second-logo{
+      margin-top:10px;
+      height:70px; 
+      display:block;
+    }
+
+    .send-field{
+      margin-top:40px;
+      text-align:center;
+    }
+
+    .send-field .title{
+      font-size:18px;
+      font-weight:bold;
+      color:#222;
+    }
+
+    .send-field .amount{
+      font-size:32px;
+      font-weight:bold;
+      margin-top:8px;
+      color:#222;
+    }
+
+    .send-field .balance{
+      font-size:14px;
+      color:var(--text-gray);
+      margin-top:4px;
+    }
+
+    .recipient{
+      margin-top:20px;
+      text-align:center;
+    }
+
+    .recipient .arrow{
+      font-size:24px;
+      margin-bottom:8px;
+    }
+
+    .recipient .name{
+      font-weight:bold;
+      font-size:16px;
+      margin-bottom:4px;
+    }
+
+    .recipient .bank{
+      color:var(--bank-purple);
+      font-size:12px;
+      margin-bottom:2px;
+    }
+
+    .recipient .cpf{
+      font-size:12px;
+      color:#222;
+    }
+
+    .confirm-btn{
+      margin-top:30px;
+      background-color:var(--olx-purple);
+      color:#fff;
+      border:none;
+      padding:12px 40px;
+      border-radius:8px;
+      font-size:16px;
+      cursor:pointer;
+      font-weight:bold;
+    }
+
+    .confirm-btn:hover{
+      opacity:0.9;
+    }
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <img src="logo.png" alt="Logo" class="logo">
+  </header>
+
+  <main class="phone" role="main" aria-label="Tela de cadastro">
+    <img src="logo2.png" alt="Segunda Logo" class="second-logo">
+
+    <div class="send-field">
+      <div class="title">Você vai enviar</div>
+      <div class="amount">R$ 2.200,00</div>
+      <div class="balance">saldo OLX Pay</div>
+    </div>
+
+    <div class="recipient">
+      <div class="arrow">⬇️</div>
+      <div class="name">ANA CLEM SAN GIOV NASCIMENTO</div>
+      <div class="bank">Banco Itaú LTDA</div>
+      <div class="cpf">CPF:143.243.710-40 </div>
+    </div>
+
+    <button class="confirm-btn" onclick="location.href='senha.html'">Confirmar</button>
+  </main>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+  <title>Reconhecimento Facial Fake</title>
+  <style>
+    :root{
+      --olx-purple:#6f2cff;  
+      --olx-orange:#ff8a00;  
+      --olx-gray-900:#222;
+      --olx-bg:#ffffff;
+    }
+
+    *{box-sizing:border-box;}
+    html,body{height:100%;background:#fff;margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--olx-gray-900);}
+
+    .phone{
+      max-width:480px;
+      margin:0 auto;
+      background:var(--olx-bg);
+      min-height:100dvh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .topbar{
+      height:64px;
+      background:var(--olx-purple);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:0 16px;
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+
+    .logo{
+      height:36px;
+    }
+
+    .content{
+      padding:20px 20px 28px;
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-start;
+    }
+
+    #camera-container {
+      position: relative;
+      width: 80vw;
+      max-width: 300px;
+      aspect-ratio: 5/7;
+      margin-bottom: 5vw;
+      border-radius: 50% / 60%;
+      overflow: hidden;
+      border: 4px solid var(--olx-purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    #scanner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50% / 60%;
+      pointer-events: none;
+      background: conic-gradient(rgba(111,44,255,0.3) 0deg, rgba(111,44,255,0.6) 45deg, rgba(111,44,255,0) 90deg);
+      animation: spin 2s linear infinite;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    #countdown {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 8vw;
+      color: var(--olx-purple);
+      font-weight: bold;
+      pointer-events: none;
+    }
+
+    #resultado {
+      position: absolute;
+      text-align: center;
+      font-size: 5vw;
+      color: var(--olx-purple);
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.5s, transform 0.5s;
+    }
+
+    #resultado.show {
+      opacity: 1;
+      transform: scale(1.2);
+      animation: pulse 0.5s ease forwards;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.5); opacity: 0; }
+      50% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(1.0); opacity: 1; }
+    }
+
+    #glow {
+      position: absolute;
+      width: 60%;
+      height: 30%;
+      background: radial-gradient(circle, rgba(111,44,255,0.6) 0%, rgba(111,44,255,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.5);
+      animation: none;
+    }
+
+    #glow.show {
+      opacity: 1;
+      transform: scale(1.5);
+      animation: glowAnim 0.8s ease forwards;
+    }
+
+    @keyframes glowAnim {
+      0% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1.6); }
+      100% { opacity: 0; transform: scale(2); }
+    }
+
+    #instrucao {
+      text-align: center;
+      font-size: 4vw;
+      color: #333;
+      margin-bottom: 5vw;
+      font-weight: bold;
+    }
+
+    button {
+      background: var(--olx-orange);
+      color: white;
+      border: none;
+      padding: 5vw 10vw;
+      font-size: 5.5vw;
+      border-radius: 10vw;
+      cursor: pointer;
+      margin-top: 5vw;
+    }
+
+    button:hover {
+      background: #ff9a33;
+    }
+
+    @media (min-width:481px){
+      body{background:#f2f2f2}
+      .phone{box-shadow:0 6px 28px rgba(0,0,0,.08);border-radius:24px;overflow:hidden;margin:20px auto}
+    }
+  </style>
+</head>
+<body>
+  <main class="phone" role="main" aria-label="Tela de reconhecimento facial">
+    <header class="topbar">
+      <img src="logo.png" alt="Logo" class="logo">
+    </header>
+
+    <section class="content">
+      <h1>Prepare-se para o reconhecimento facial</h1>
+      <div id="camera-container">
+        <video id="camera" autoplay></video>
+        <div id="scanner"></div>
+        <div id="countdown">4</div>
+        <div id="glow"></div>
+        <p id="resultado">Face aprovada! ✅</p>
+      </div>
+      <p id="instrucao">Posicione seu rosto no formato oval e toque no botão Começar</p>
+      <button onclick="aprovar()">Começar</button>
+    </section>
+  </main>
+
+  <script>
+    const video = document.getElementById('camera');
+    const scanner = document.getElementById('scanner');
+    const resultado = document.getElementById('resultado');
+    const glow = document.getElementById('glow');
+    const countdownEl = document.getElementById('countdown');
+
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      navigator.mediaDevices.getUserMedia({ video: true })
+        .then(stream => video.srcObject = stream);
+    }
+
+    function aprovar() {
+      resultado.classList.remove('show');
+      glow.classList.remove('show');
+      scanner.style.opacity = '1';
+
+      let timeLeft = 4;
+      countdownEl.textContent = timeLeft;
+      const interval = setInterval(() => {
+        timeLeft--;
+        countdownEl.textContent = timeLeft;
+        if (timeLeft <= 0) clearInterval(interval);
+      }, 1000);
+
+      setTimeout(() => {
+        scanner.style.opacity = '0';
+        glow.classList.add('show');
+        resultado.classList.add('show');
+
+        setTimeout(() => {
+          window.location.href = "acesso.html"; // ALTERADO AQUI
+        }, 1000);
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
